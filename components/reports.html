@@ -1,0 +1,59 @@
+<div class="mb-8">
+  <h2 class="text-3xl font-semibold">Thống kê Hệ thống</h2>
+</div>
+
+<div class="bg-white p-6 rounded-3xl shadow-sm mb-6 border border-slate-100 group">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+    <h3 class="font-semibold text-base text-slate-900">Doanh thu</h3>
+    <div class="flex gap-2 flex-wrap">
+      <button onclick="switchChartView('day')" class="px-3 py-2 rounded-xl bg-sky-100 text-sky-700 font-medium hover:bg-sky-200 transition" id="btn-day">
+        Ngày
+      </button>
+      <button onclick="switchChartView('month')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" id="btn-month">
+        Tháng
+      </button>
+      <button onclick="switchChartView('year')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition" id="btn-year">
+        Năm
+      </button>
+    </div>
+  </div>
+  <div class="flex flex-wrap gap-4 mb-5 text-sm text-slate-600" id="report-filters">
+    <div id="filter-date-container" class="flex items-center gap-2 hidden">
+      <span>Ngày</span>
+      <input id="filter-date" type="date" class="px-3 py-2 border rounded-2xl bg-slate-50" />
+    </div>
+    <div id="filter-month-container" class="flex items-center gap-2 hidden">
+      <span>Tháng</span>
+      <input id="filter-month" type="month" class="px-3 py-2 border rounded-2xl bg-slate-50" />
+    </div>
+    <div id="filter-year-container" class="flex items-center gap-2 hidden">
+      <span>Năm</span>
+      <select id="filter-year" class="px-3 py-2 border rounded-2xl bg-slate-50"></select>
+    </div>
+  </div>
+  <div style="position: relative; height: 340px;">
+    <canvas id="mainChart"></canvas>
+  </div>
+  <div id="chart-hover-stats" class="opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 mt-5 p-5 rounded-3xl bg-slate-50 border border-slate-200 text-slate-700 text-sm">
+    <p class="font-medium mb-3">Thống kê doanh thu</p>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-slate-500">Tổng giá trị</p>
+        <p class="font-semibold text-slate-900" id="hover-total">0 ₫</p>
+      </div>
+      <div>
+        <p class="text-slate-500">Trung bình</p>
+        <p class="font-semibold text-slate-900" id="hover-avg">0 ₫</p>
+      </div>
+      <div>
+        <p class="text-slate-500">Giá trị cao nhất</p>
+        <p class="font-semibold text-slate-900" id="hover-max">0 ₫</p>
+      </div>
+      <div>
+        <p class="text-slate-500">Giá trị thấp nhất</p>
+        <p class="font-semibold text-slate-900" id="hover-min">0 ₫</p>
+      </div>
+    </div>
+    <p class="mt-3 text-xs text-slate-500">Di chuột lên biểu đồ Doanh thu để xem thông tin thống kê theo ngày/tháng/năm.</p>
+  </div>
+</div>

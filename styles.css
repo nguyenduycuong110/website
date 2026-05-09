@@ -1,0 +1,4 @@
+body { font-family: 'Segoe UI', system-ui, sans-serif; }
+.nav-active { background-color: #eff6ff; color: #1e40af; border-right: 4px solid #3b82f6; }
+.card-hover { transition: all 0.3s ease-in-out; }
+.card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
